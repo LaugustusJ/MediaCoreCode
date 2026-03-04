@@ -1,0 +1,43 @@
+﻿#pragma  once
+#include<stdlib.h>
+#include<string>
+using namespace std;
+#define APPLAYER_DATA_PID_STREAM_RTP_SSRC    1
+
+
+
+#define APPLAYER_DATA_PID_SIPINVITE_INFO   100000
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_CALL_ID			100001 /**呼叫sip  call ID*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_DEV_ID				100002/**呼叫dev  ID*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_CHANNEL_ID			100003/**呼叫channel ID*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_DEV_NAME			100004/**呼叫dev name*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_CHANNEL_NAME		100005/**呼叫channel name*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_INVITE_TIME		100006/**呼叫邀请时间 秒UTC */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_CALL_REASON		100007/**呼叫呼叫原因 正常呼叫 还是拨测*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_CALL_TYPE			100008/**呼叫sip  call I实时流 回放流 还是对讲流 下载流*/
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_HOOK_STREAM_ID		100009/**hook的流ID */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_STREAM_BE_ENCODE		100010/** 是否需要重新编码 */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_STREAM_BE_RECORD_MP4		100011/** 是否需要专项录制 无人观看录制中不触发noreader */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_INVITE_SSRC_HEX		100012/** 呼叫SSRC 16进制字符串 */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_NONE_READER_DELAY_TIME		100013/** none reader delay time  micro second */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_RECORD_TIME_LEN		100014/* 录制时长 */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_RECORD_REASON		100015/* 录制原因 */
+
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_RECORD_START_TIME		100016/* 录制起始时间 */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_RECORD_END_TIME			100017/* 录制结束时间 */
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_RECORD_ID			100018/* recordID */
+
+#define APPLAYER_DATA_PID_SIPINVITE_INFO_INVITE_TIME_MS		100019/**呼叫邀请时间 毫秒UTC */ 
+ 
+#define APPLAYER_DATA_PID_AUDIO_TALK_SEND_BACK_PEER_STREAMID			300000 //对讲流中 需要发回对方的对端流
+
+
+
+struct _tagAppLayerDataPIDDescribe
+{
+	int nPID;
+	std::string		 m_strEng;
+	std::string      m_strChinise;
+};
+std::string  GetDescribOfAppLayerDataPID(int nPID, int  nLauguage=0);
+
